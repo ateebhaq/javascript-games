@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Tic-Tac-Toe</title>
+
+    <style>
+        .container {
+            width: 450px;
+            height: 450px;
+            margin: auto;
+
+            padding: 10px;
+        }
+
+        .row div {
+            margin: 5px;
+            padding: 35px;
+            width: 50px;
+            height: 50px;
+            border: 3px solid black;
+            float: left;
+            font-size: 30px;
+        }
+
+        .result {
+    font-size: 50px;
+        }
+.restart{
+font-size: 50px;
+float:right;
+}
+
+        .row {
+            clear: both;
+        }
+    </style>
+
+
+</head>
+
+
+<body>
+
+<div class="container">
+
+
+    <div id="message" class="result"></div>
+    <div class="row">
+        <div onclick="place(this)" id="1"></div>
+        <div onclick="place(this)" id="2"></div>
+        <div onclick="place(this)" id="3"></div>
+    </div>
+    <div class="row">
+        <div onclick="place(this)" id="4"></div>
+        <div onclick="place(this)" id="5"></div>
+        <div onclick="place(this)" id="6"></div>
+
+    </div>
+    <div class="row">
+        <div onclick="place(this)" id="7"></div>
+        <div onclick="place(this)" id="8"></div>
+        <div onclick="place(this)" id="9"></div>
+    </div>
+        <div class = "restart" onclick="resetgame()">new game?</div>
+</div>
+<script>
+
+    // let demoElement = document.getElementById("demo")
+    // demoElement.innerHTML = "Hello JavaScript";
+function resetgame(){
+
+    let result = document.getElementById("message");
+    result.innerHTML = ""
+
+    let element1 = document.getElementById("1");
+    element1.innerHTML = ""
+    let element2 = document.getElementById("2");
+    element2.innerHTML = ""
+    let element3 = document.getElementById("3");
+    element3.innerHTML = ""
+    let element4 = document.getElementById("4");
+    element4.innerHTML = ""
+    let element5 = document.getElementById("5");
+    element5.innerHTML = ""
+    let element6 = document.getElementById("6");
+    element6.innerHTML = ""
+    let element7 = document.getElementById("7");
+    element7.innerHTML = ""
+    let element8 = document.getElementById("8");
+    element8.innerHTML = ""
+    let element9 = document.getElementById("9");
+    element9.innerHTML = ""
+
+}
+    function checkX() {
+        let element1 = document.getElementById("1");
+        let element2 = document.getElementById("2");
+        let element3 = document.getElementById("3");
+        let element4 = document.getElementById("4");
+        let element5 = document.getElementById("5");
+        let element6 = document.getElementById("6");
+        let element7 = document.getElementById("7");
+        let element8 = document.getElementById("8");
+        let element9 = document.getElementById("9");
+
+
+        let messageElement = document.getElementById("message")
+
+        if (element1.innerHTML === 'X' && element2.innerHTML === 'X' && element3.innerHTML === 'X') {
+            messageElement.innerHTML = "X has Won"
+        }
+        if (element4.innerHTML === 'X' && element5.innerHTML === 'X' && element6.innerHTML === 'X') {
+            messageElement.innerHTML = "X has Won"
+        }
+        if (element7.innerHTML === 'X' && element8.innerHTML === 'X' && element9.innerHTML === 'X') {
+            messageElement.innerHTML = "X has Won"
+        }
+        if (element1.innerHTML === 'X' && element4.innerHTML === 'X' && element7.innerHTML === 'X') {
+            messageElement.innerHTML = "X has Won"
+        }
+        if (element8.innerHTML === 'X' && element5.innerHTML === 'X' && element2.innerHTML === 'X') {
+            messageElement.innerHTML = "X has Won"
+        }
+        if (element3.innerHTML === 'X' && element6.innerHTML === 'X' && element9.innerHTML === 'X') {
+            messageElement.innerHTML = "X has Won"
+        }
+        if (element1.innerHTML === 'X' && element5.innerHTML === 'X' && element9.innerHTML === 'X') {
+            messageElement.innerHTML = "X has Won"
+        }
+        if (element7.innerHTML === 'X' && element5.innerHTML === 'X' && element3.innerHTML === 'X') {
+            messageElement.innerHTML = "X has Won"
+        }
+
+    }
+
+    function checkO() {
+        let element1 = document.getElementById("1");
+        let element2 = document.getElementById("2");
+        let element3 = document.getElementById("3");
+        let element4 = document.getElementById("4");
+        let element5 = document.getElementById("5");
+        let element6 = document.getElementById("6");
+        let element7 = document.getElementById("7");
+        let element8 = document.getElementById("8");
+        let element9 = document.getElementById("9");
+
+let messageElement = document.getElementById("message");
+        /// check O
+        if (element1.innerHTML === 'O' && element2.innerHTML === 'O' && element3.innerHTML === 'O') {
+            messageElement.innerHTML = "O has Won"
+        }
+        if (element4.innerHTML === 'O' && element5.innerHTML === 'O' && element6.innerHTML === 'O') {
+            messageElement.innerHTML = "O has Won"
+        }
+        if (element7.innerHTML === 'O' && element8.innerHTML === 'O' && element9.innerHTML === 'O') {
+            messageElement.innerHTML = "O has Won"
+        }
+        if (element1.innerHTML === 'O' && element4.innerHTML === 'O' && element7.innerHTML === 'O') {
+            messageElement.innerHTML = "O has Won"
+        }
+        if (element8.innerHTML === 'O' && element5.innerHTML === 'O' && element2.innerHTML === 'O') {
+            messageElement.innerHTML = "O has Won"
+        }
+        if (element3.innerHTML === 'O' && element6.innerHTML === 'O' && element9.innerHTML === 'O') {
+            messageElement.innerHTML = "O has Won"
+        }
+        if (element1.innerHTML === 'O' && element5.innerHTML === 'O' && element9.innerHTML === 'O') {
+            messageElement.innerHTML = "O has Won"
+        }
+        if (element7.innerHTML === 'O' && element5.innerHTML === 'O' && element3.innerHTML === 'O') {
+            messageElement.innerHTML = "O has Won"
+
+        }
+    }
+
+
+    let turn = 'X';
+
+    function place(element) {
+        let messageElement = document.getElementById("message");
+
+        if (messageElement.innerHTML !== ''){
+            return ;
+        }
+        if (element.innerHTML === '') {
+            element.innerHTML = turn;
+            turn = (turn === 'X') ? 'O' : 'X';
+        }
+
+
+        checkX();
+        checkO();
+        checkDraw()
+    }
+
+    function checkDraw() {
+        let element1 = document.getElementById("1");
+        let element2 = document.getElementById("2");
+        let element3 = document.getElementById("3");
+        let element4 = document.getElementById("4");
+        let element5 = document.getElementById("5");
+        let element6 = document.getElementById("6");
+        let element7 = document.getElementById("7");
+        let element8 = document.getElementById("8");
+        let element9 = document.getElementById("9");
+        let messageElement = document.getElementById("message");
+        if (element1.innerHTML !== '' && element2.innerHTML !== '' && element3.innerHTML !== '' && element4.innerHTML !== '' && element5.innerHTML !== '' && element6.innerHTML !== '' && element7.innerHTML !== '' && element8.innerHTML !== '' && element9.innerHTML !== '') {
+            messageElement.innerHTML = "It's a Draw!";
+        }
+    }
+
+</script>
+
+</body>
+</html>
+
